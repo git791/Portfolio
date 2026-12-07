@@ -616,7 +616,9 @@ export const skills: SkillGroup[] = [
     items: [
       { name: "AWS (Lambda, Bedrock, Nova, DynamoDB, API Gateway, SAM)", projects: ["bizboost-ai", "neighbournode", "couch-rivals"], note: "BizBoost AI, NeighborNode, Couch Rivals; Amplify and ECS used for deployment" },
       { name: "Three.js and R3F", projects: ["footy-mind", "pulse", "tracksentinel-ai"], note: "Footy Mind, Pulse, TrackSentinel" },
-      { name: "Cloudflare Workers, Hono, D1", projects: ["kaankhol", "tellus-ignota", "ordivanta"], note: "KaanKhol, Tellus Ignota, Ordivanta" },
+      { name: "Cloudflare Workers", projects: ["kaankhol"], note: "KaanKhol" },
+      { name: "Hono", projects: ["kaankhol", "tellus-ignota"], note: "KaanKhol, Tellus Ignota" },
+      { name: "Cloudflare D1", projects: ["kaankhol"], note: "KaanKhol" },
       { name: "Vertex AI", projects: ["chainguard-ai", "jansetu", "puente"], note: "ChainGuard AI, JanSetu, Puente" },
       { name: "Google ADK", projects: ["green-ai-orchestrator", "puente"], note: "Green AI Orchestrator, Puente" },
       { name: "MCP and Slack Bolt", projects: ["steward"], note: "Steward" },
