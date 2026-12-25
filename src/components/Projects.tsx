@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { projects } from "@/lib/data";
 
@@ -86,8 +85,6 @@ function ProjectCard({
   index: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState(false);
 
   useGSAP(
     () => {
@@ -110,99 +107,125 @@ function ProjectCard({
     { scope: cardRef }
   );
 
-  const handleMouseEnter = () => {
-    setHovered(true);
-    gsap.to(imageRef.current, {
-      scale: 1.05,
-      duration: 0.6,
-      ease: "power3.out",
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setHovered(false);
-    gsap.to(imageRef.current, {
-      scale: 1,
-      duration: 0.6,
-      ease: "power3.out",
-    });
-  };
-
   return (
     <div
       ref={cardRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={{ opacity: 0 }}
+      style={{
+        opacity: 0,
+        padding: "1.5rem",
+        borderRadius: "var(--radius-lg)",
+        border: "1px solid var(--color-border)",
+        backgroundColor: "var(--color-surface)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        gap: "1rem",
+      }}
     >
-      <div
-        style={{
-          overflow: "hidden",
-          borderRadius: "var(--radius-lg)",
-          backgroundColor: "var(--color-surface)",
-          marginBottom: "1.25rem",
-          position: "relative",
-          paddingTop: "62%",
-        }}
-      >
-        <div ref={imageRef} style={{ position: "absolute", inset: 0 }}>
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              style={{ objectFit: "cover" }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background:
-                  "linear-gradient(135deg, var(--color-surface) 0%, var(--color-border) 100%)",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--color-ink-muted)",
-                }}
-              >
-                {project.status === "prototype" ? "Prototype" : project.category}
-              </span>
-            </div>
-          )}
+      <div>
+        <div
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.65rem",
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: "var(--color-accent)",
+            marginBottom: "0.5rem",
+          }}
+        >
+          {project.category}
         </div>
 
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: "var(--color-ink)",
-            opacity: hovered ? 0.35 : 0,
-            transition: "opacity 0.4s ease",
-            borderRadius: "var(--radius-lg)",
-            zIndex: 1,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            marginBottom: "0.5rem",
           }}
-        />
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+            <h3
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "1.25rem",
+                color: "var(--color-ink)",
+                fontWeight: 400,
+              }}
+            >
+              {project.title}
+            </h3>
+            {project.status === "prototype" && (
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.6rem",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  padding: "0.2rem 0.5rem",
+                  border: "1px solid var(--color-accent)",
+                  borderRadius: "var(--radius-sm)",
+                  color: "var(--color-accent)",
+                }}
+              >
+                Prototype
+              </span>
+            )}
+          </div>
+          <span
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.7rem",
+              color: "var(--color-ink-muted)",
+              letterSpacing: "0.08em",
+            }}
+          >
+            {project.year}
+          </span>
+        </div>
 
+        <p
+          style={{
+            fontSize: "0.9rem",
+            color: "var(--color-ink-muted)",
+            lineHeight: 1.6,
+            marginBottom: "1rem",
+          }}
+        >
+          {project.description}
+        </p>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+          {project.tags.map((tag: string) => (
+            <span
+              key={tag}
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "0.65rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                padding: "0.3rem 0.7rem",
+                borderRadius: "var(--radius-sm)",
+                border: "1px solid var(--color-border)",
+                color: "var(--color-ink-muted)",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {(("figmaUrl" in project && project.figmaUrl) ||
+        ("githubUrl" in project && project.githubUrl) ||
+        project.liveUrl) && (
         <div
           style={{
-            position: "absolute",
-            top: "1rem",
-            right: "1rem",
             display: "flex",
+            flexWrap: "wrap",
             gap: "0.5rem",
-            zIndex: 2,
-            opacity: hovered ? 1 : 0,
-            transform: hovered ? "translateY(0)" : "translateY(-8px)",
-            transition: "opacity 0.3s ease, transform 0.3s ease",
+            paddingTop: "0.75rem",
+            borderTop: "1px solid var(--color-border)",
           }}
         >
           {"figmaUrl" in project && project.figmaUrl && (
@@ -211,90 +234,9 @@ function ProjectCard({
           {"githubUrl" in project && project.githubUrl && (
             <GithubLink url={project.githubUrl as string} />
           )}
-          {project.liveUrl && (
-            <LiveLink url={project.liveUrl} />
-          )}
+          {project.liveUrl && <LiveLink url={project.liveUrl} />}
         </div>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: "0.5rem",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-          <h3
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "1.25rem",
-              color: "var(--color-ink)",
-              fontWeight: 400,
-            }}
-          >
-            {project.title}
-          </h3>
-          {project.status === "prototype" && (
-            <span
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                padding: "0.2rem 0.5rem",
-                border: "1px solid var(--color-accent)",
-                borderRadius: "var(--radius-sm)",
-                color: "var(--color-accent)",
-              }}
-            >
-              Prototype
-            </span>
-          )}
-        </div>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "0.7rem",
-            color: "var(--color-ink-muted)",
-            letterSpacing: "0.08em",
-          }}
-        >
-          {project.year}
-        </span>
-      </div>
-
-      <p
-        style={{
-          fontSize: "0.9rem",
-          color: "var(--color-ink-muted)",
-          lineHeight: 1.6,
-          marginBottom: "1rem",
-        }}
-      >
-        {project.description}
-      </p>
-
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-        {project.tags.map((tag: string) => (
-          <span
-            key={tag}
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.65rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              padding: "0.3rem 0.7rem",
-              borderRadius: "var(--radius-sm)",
-              border: "1px solid var(--color-border)",
-              color: "var(--color-ink-muted)",
-            }}
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
+      )}
     </div>
   );
 }
