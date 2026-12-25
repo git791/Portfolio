@@ -7,7 +7,7 @@ export const personalInfo = {
 
 On campus, I lead the communities I wanted to see: President of Hack Club, AWS Student Builder Group Leader, Vice Chair of the IEEE Student Branch, and HackerRank Campus Crew. I've joined 35+ hackathons (2nd at DevCampus 2026, 3rd at Battle of Bytes 2026) and co-ran MLH Hack Days for 250+ students.
 
-I'm open to freelance work and engineering opportunities in AI, backend systems, and full-stack development.`,
+I'm actively looking for engineering internships (and open to freelance work) in AI, backend systems, cloud infrastructure, and full-stack development.`,
   location: "Bengaluru, India",
   email: "m.ayaan.a.ahmed@gmail.com",
   availability: "Open to opportunities",
