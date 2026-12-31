@@ -1,55 +1,83 @@
 import type { Metadata } from "next";
-import { Playfair_Display, JetBrains_Mono, DM_Sans } from "next/font/google";
+import {
+  Big_Shoulders,
+  Atkinson_Hyperlegible_Next,
+  Martian_Mono,
+  Anek_Devanagari,
+  Anek_Kannada,
+} from "next/font/google";
 import "./globals.css";
-import SmoothScrollProvider from "@/context/SmoothScrollContext";
-import Cursor from "@/components/ui/Cursor";
-import Noise from "@/components/ui/Noise";
 
-const playfair = Playfair_Display({
+const bigShoulders = Big_Shoulders({
   subsets: ["latin"],
+  weight: ["700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
+const martianMono = Martian_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const anekDevanagari = Anek_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "600"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+const anekKannada = Anek_Kannada({
+  subsets: ["kannada", "latin"],
+  weight: ["400", "600"],
+  variable: "--font-kannada",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Mohammed Ayaan Portfolio",
+  title: "Mohammed Ayaan Adil Ahmed — Signal Line",
   description:
-    "Portfolio of Mohammed Ayaan, a student and developer crafting thoughtful digital experiences.",
-  keywords: ["UI/UX", "Designer", "Developer", "Portfolio", "Frontend", "Cloud", "Agentic AI"],
-  authors: [{ name: "Mohammed Ayaan" }],
+    "Portfolio of Mohammed Ayaan Adil Ahmed, third-year CSE student and Agentic AI and Backend Developer in Bengaluru. I build AI agents and backends that check their work before they act.",
+  keywords: [
+    "Mohammed Ayaan Adil Ahmed",
+    "Agentic AI",
+    "Backend Developer",
+    "Bengaluru",
+    "Python",
+    "TypeScript",
+    "FastAPI",
+    "AWS",
+  ],
+  authors: [{ name: "Mohammed Ayaan Adil Ahmed" }],
   openGraph: {
-    title: "Mohammed Ayaan Portfolio",
+    title: "Mohammed Ayaan Adil Ahmed — Signal Line",
     description:
-      "Portfolio of Mohammed Ayaan, a student and developer crafting thoughtful digital experiences.",
+      "I build AI agents and backends that check their work before they act.",
     type: "website",
-    url: "https://yourwebsite.com",
     images: [
       {
-        url: "https://yourwebsite.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Mohammed Ayaan Portfolio",
+        url: "/images/profile.jpeg",
+        width: 800,
+        height: 800,
+        alt: "Mohammed Ayaan Adil Ahmed",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Ayaan Portfolio",
+    title: "Mohammed Ayaan Adil Ahmed — Signal Line",
     description:
-      "Portfolio of Mohammed Ayaan, a student and developer crafting thoughtful digital experiences.",
-    images: ["https://yourwebsite.com/og-image.jpg"],
+      "I build AI agents and backends that check their work before they act.",
+    images: ["/images/profile.jpeg"],
   },
 };
 
@@ -61,15 +89,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jetbrains.variable} ${dmSans.variable}`}
+      className={`${bigShoulders.variable} ${atkinson.variable} ${martianMono.variable} ${anekDevanagari.variable} ${anekKannada.variable}`}
     >
-      <body>
-        <SmoothScrollProvider>
-          <Cursor />
-          <Noise />
-          {children}
-        </SmoothScrollProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
